@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小明的一天 · 汉语综合练习</title>
+    <style>
+        :root {
+            --bg: #f5f8f3;
+            --card-bg: #ffffff;
+            --primary: #7eb8a0;
+            --primary-light: #e8f4ef;
+            --accent: #f0a58c;
+            --text: #3d4a3f;
+            --text-light: #6b7d6d;
+            --border: #e4ece6;
+            --shadow: 0 4px 20px rgba(60, 80, 60, 0.06);
+            --shadow-lg: 0 8px 32px rgba(60, 80, 60, 0.08);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --font-main: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            --transition: 0.2s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(160deg, #f3f7f1 0%, #eef4ed 25%, #f6f9f5 50%, #f2f6f0 75%, #f5f8f3 100%);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 20px 16px 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+        .main-container { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+        .header {
+            text-align: center; margin-bottom: 28px; padding: 28px 20px 22px;
+            background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow);
+        }
+        .header h1 { font-size: 1.7rem; font-weight: 700; color: #3a5a45; }
+        .header .subtitle { font-size: 0.9rem; color: var(--text-light); margin-top: 4px; }
+
+        .card {
+            background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow);
+            padding: 24px 26px 22px; margin-bottom: 18px; border: 1px solid transparent;
+            transition: box-shadow var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); border-color: #e8efe9; }
+        .card-header {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+            padding-bottom: 12px; border-bottom: 1px dashed #e8efe9;
+        }
+        .card-header .emoji-icon {
+            font-size: 1.6rem; width: 40px; height: 40px; display: flex;
+            align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .card-header h2 { font-size: 1.2rem; font-weight: 680; color: #3a4d3f; }
+        .card-header .badge {
+            font-size: 0.75rem; background: var(--primary-light); color: #5a8a6e;
+            padding: 3px 10px; border-radius: 20px; font-weight: 500;
+        }
+        .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 360px; }
+        table th { background: #f9fbf8; font-weight: 600; padding: 10px; text-align: center; border-bottom: 2px solid #dce8dd; }
+        table td { padding: 10px; text-align: center; border-bottom: 1px solid #f0f4ef; vertical-align: middle; }
+        table .clock-cell { padding: 8px 4px; }
+        .clock-svg { display: inline-block; width: 48px; height: 48px; }
+        input[type="text"], select {
+            border: none; border-bottom: 2px dashed #c8d6c9; padding: 6px 4px;
+            font-size: 0.95rem; font-family: var(--font-main); color: var(--text);
+            background: transparent; transition: border-color var(--transition); outline: none;
+            text-align: center; border-radius: 0;
+        }
+        input[type="text"]:focus, select:focus { border-bottom-color: var(--primary); background: #fafffc; }
+        .inline-input { width: 70px; display: inline-block; margin: 0 2px; }
+        .inline-input.wider { width: 90px; }
+        .inline-input.narrow { width: 50px; }
+
+        .dialogue-block { background: #fafcfa; border-radius: var(--radius-sm); padding: 18px; border-left: 3px solid var(--primary); }
+        .dialogue-block.fruit-dialogue { border-left-color: var(--accent); background: #fefaf8; }
+        .dialogue-line { margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+        .dialogue-speaker { font-weight: 680; margin-right: 4px; white-space: nowrap; font-size: 0.9rem; }
+
+        .fruit-display { display: flex; gap: 18px; justify-content: center; margin-bottom: 16px; padding: 14px; background: #fffefb; border: 1px dashed #e8dfd0; border-radius: var(--radius-sm); }
+        .fruit-item { text-align: center; font-size: 2.6rem; }
+        .fruit-item .label { display: block; font-size: 0.78rem; color: var(--text-light); }
+
+        .map-container { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 420px; margin: 0 auto 20px; }
+        .map-cell { display: flex; align-items: center; justify-content: center; padding: 6px; min-height: 48px; position: relative; }
+        .map-place { background: #fff; border: 2px solid #dce5dd; border-radius: 28px; padding: 6px 14px; font-weight: 600; font-size: 0.9rem; }
+        .map-place.park { border-color: var(--primary); background: #f6faf7; }
+        .map-dir { font-size: 0.75rem; color: #8aa090; font-weight: 600; }
+        .choice-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        .choice-label { display: flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 20px; border: 1.5px solid #e4ece6; cursor: pointer; background: #fafcfa; transition: 0.2s; }
+        .choice-label:has(input:checked) { background: var(--primary-light); border-color: var(--primary); font-weight: 600; }
+
+        .match-list { list-style: none; }
+        .match-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: #fafcfa; border-radius: var(--radius-sm); margin-bottom: 8px; }
+
+        details.answer-details { margin-top: 16px; background: #f9fbf9; border-radius: 10px; border: 1px dashed #dce8dd; padding: 8px 14px; }
+        details.answer-details summary { font-weight: 680; color: #4a7a5e; cursor: pointer; outline: none; font-size: 0.9rem; list-style: none; display: flex; align-items: center; gap: 4px; }
+        details.answer-details summary::before { content: '🔍 '; }
+        details.answer-details .answer-content { padding-top: 8px; font-size: 0.88rem; color: #4a5d4e; line-height: 1.9; }
+
+        @media (max-width: 600px) {
+            .card { padding: 16px 12px; }
+            .clock-svg { width: 38px; height: 38px; }
+            .inline-input { width: 55px; }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="header">
+        <h1>🌅 小明的一天</h1>
+        <p class="subtitle">汉语综合练习 · 时间 · 方位 · 购物 · 看病 · 天气 · 交通</p>
+    </div>
+
+    <!-- 一、几点了？ -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#fef9f0;">⏰</span><h2>一、几点了？</h2><span class="badge">时间</span></div>
+        <p style="color:var(--text-light); margin-bottom:10px;">看钟表，写出时间。</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>钟表</th><th>时间</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td class="clock-cell"><svg class="clock-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" stroke="#4a5d4e" stroke-width="1.8" fill="#fefdfa"/><g stroke="#4a5d4e" stroke-width="1.2"><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(0 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(30 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(60 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(90 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(120 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(150 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(180 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(210 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(240 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(270 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(300 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(330 22 22)"/></g><g font-size="5.5" fill="#3a4d3f" text-anchor="middle"><text x="22" y="8.5">12</text><text x="35.5" y="22">3</text><text x="22" y="35.5">6</text><text x="8.5" y="22">9</text></g><line x1="22" y1="22" x2="22" y2="13" stroke="#3d4a3f" stroke-width="2.2" transform="rotate(240 22 22)"/><line x1="22" y1="22" x2="22" y2="8" stroke="#5b705e" stroke-width="1.8"/><circle cx="22" cy="22" r="2" fill="#3d4a3f"/></svg></td>
+                    <td>小明早上 <input type="text" class="inline-input wider" placeholder="___"> 起床。</td>
+                </tr>
+                <tr>
+                    <td class="clock-cell"><svg class="clock-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" stroke="#4a5d4e" stroke-width="1.8" fill="#fefdfa"/><g stroke="#4a5d4e" stroke-width="1.2"><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(0 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(30 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(60 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(90 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(120 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(150 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(180 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(210 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(240 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(270 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(300 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(330 22 22)"/></g><g font-size="5.5" fill="#3a4d3f" text-anchor="middle"><text x="22" y="8.5">12</text><text x="35.5" y="22">3</text><text x="22" y="35.5">6</text><text x="8.5" y="22">9</text></g><line x1="22" y1="22" x2="22" y2="13" stroke="#3d4a3f" stroke-width="2.2" transform="rotate(285 22 22)"/><line x1="22" y1="22" x2="22" y2="8" stroke="#5b705e" stroke-width="1.8" transform="rotate(180 22 22)"/><circle cx="22" cy="22" r="2" fill="#3d4a3f"/></svg></td>
+                    <td>他 <input type="text" class="inline-input wider" placeholder="___"> 去公园跑步。</td>
+                </tr>
+                <tr>
+                    <td class="clock-cell"><svg class="clock-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" stroke="#4a5d4e" stroke-width="1.8" fill="#fefdfa"/><g stroke="#4a5d4e" stroke-width="1.2"><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(0 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(30 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(60 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(90 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(120 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(150 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(180 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(210 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(240 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(270 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(300 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(330 22 22)"/></g><g font-size="5.5" fill="#3a4d3f" text-anchor="middle"><text x="22" y="8.5">12</text><text x="35.5" y="22">3</text><text x="22" y="35.5">6</text><text x="8.5" y="22">9</text></g><line x1="22" y1="22" x2="22" y2="13" stroke="#3d4a3f" stroke-width="2.2" transform="rotate(30 22 22)"/><line x1="22" y1="22" x2="22" y2="8" stroke="#5b705e" stroke-width="1.8"/><circle cx="22" cy="22" r="2" fill="#3d4a3f"/></svg></td>
+                    <td>下午 <input type="text" class="inline-input wider" placeholder="___"> ，他去超市买水果。</td>
+                </tr>
+                <tr>
+                    <td class="clock-cell"><svg class="clock-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" stroke="#4a5d4e" stroke-width="1.8" fill="#fefdfa"/><g stroke="#4a5d4e" stroke-width="1.2"><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(0 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(30 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(60 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(90 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(120 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(150 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(180 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(210 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(240 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(270 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(300 22 22)"/><line x1="22" y1="4" x2="22" y2="6.5" transform="rotate(330 22 22)"/></g><g font-size="5.5" fill="#3a4d3f" text-anchor="middle"><text x="22" y="8.5">12</text><text x="35.5" y="22">3</text><text x="22" y="35.5">6</text><text x="8.5" y="22">9</text></g><line x1="22" y1="22" x2="22" y2="13" stroke="#3d4a3f" stroke-width="2.2" transform="rotate(300 22 22)"/><line x1="22" y1="22" x2="22" y2="8" stroke="#5b705e" stroke-width="1.8"/><circle cx="22" cy="22" r="2" fill="#3d4a3f"/></svg></td>
+                    <td>晚上 <input type="text" class="inline-input wider" placeholder="___"> ，他睡觉。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">1. 八点 / 8:00 &nbsp; 2. 九点半 / 9:30 &nbsp; 3. 一点 / 1:00 &nbsp; 4. 十点 / 10:00</div>
+        </details>
+    </div>
+
+    <!-- 二、公园在哪里？ -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#eef6f9;">📍</span><h2>二、公园在哪里？</h2><span class="badge">方位</span></div>
+        <p style="color:var(--text-light); margin-bottom:8px;">看地图，回答问题。（注意：地图上北下南，左西右东）</p>
+        <div class="map-container">
+            <div class="map-cell"><span class="map-dir">北 ↑</span></div>
+            <div class="map-cell" style="border-bottom:2px solid #d0dbd2;"><span class="map-place">🏫 学校</span></div>
+            <div class="map-cell"></div>
+            <div class="map-cell" style="border-right:2px solid #d0dbd2;"><span class="map-place">🏥 医院</span></div>
+            <div class="map-cell"><span class="map-place park">🌳 公园</span></div>
+            <div class="map-cell" style="border-left:2px solid #d0dbd2;"><span class="map-place">🛒 超市</span></div>
+            <div class="map-cell"></div>
+            <div class="map-cell" style="border-top:2px solid #d0dbd2;"><span class="map-place">🏠 小明家</span></div>
+            <div class="map-cell"><span class="map-dir">南 ↓</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; max-width:420px; margin:0 auto 12px; font-size:0.8rem; color:#8aa090;">
+            <span>西 ←</span><span>东 →</span>
+        </div>
+        <div class="map-questions" style="margin-top:4px;">
+            <div style="margin-bottom:6px;"><span style="font-weight:680;">1.</span> 医院在学校的
+                <select><option value="">请选择</option><option value="上面">上面</option><option value="下面">下面</option><option value="里面">里面</option></select>。
+            </div>
+            <div style="margin-bottom:6px;"><span style="font-weight:680;">2.</span> 公园在超市的
+                <select><option value="">请选择</option><option value="左边">左边</option><option value="右边">右边</option><option value="对面">对面</option></select>。
+            </div>
+            <div style="margin-bottom:6px;"><span style="font-weight:680;">3.</span> 小明家在公园的
+                <select><option value="">请选择</option><option value="上面">上面</option><option value="下面">下面</option><option value="里面">里面</option></select>。
+            </div>
+            <div style="margin-bottom:6px;"><span style="font-weight:680;">4.</span> 超市在医院的
+                <select><option value="">请选择</option><option value="左边">左边</option><option value="右边">右边</option><option value="对面">对面</option></select>。
+            </div>
+        </div>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">1. 下面 &nbsp; 2. 左边 &nbsp; 3. 下面 &nbsp; 4. 右边</div>
+        </details>
+    </div>
+
+    <!-- 三、超市买水果 -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#fef5f2;">🍎</span><h2>三、超市买水果</h2><span class="badge" style="background:#fef5f2;color:#b07050;">水果·颜色·金钱</span></div>
+        <p style="color:var(--text-light); margin-bottom:10px;">小明在超市买水果。完成对话。</p>
+        <div class="fruit-display">
+            <div class="fruit-item">🍎<span class="label">红色的苹果</span></div>
+            <div class="fruit-item">🍌<span class="label">黄色的香蕉</span></div>
+            <div class="fruit-item">🍇<span class="label">紫色的葡萄</span></div>
+        </div>
+        <div class="dialogue-block fruit-dialogue">
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#b07a5e;">售货员：</span>你好！你想买什么？</div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>我想买 <input type="text" class="inline-input narrow" placeholder="水果">（水果名）。它是什么 <input type="text" class="inline-input narrow" placeholder="颜色">（颜色）的？</div>
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#b07a5e;">售货员：</span>这是红色的苹果。</div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>
+                <select style="width:80px;"><option value="">请选择</option><option>多少</option><option>什么</option><option>怎么样</option></select> 钱一个？
+            </div>
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#b07a5e;">售货员：</span>五块钱一个。</div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>我要两个，一共 <input type="text" class="inline-input narrow" placeholder="___"> 块钱。</div>
+        </div>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">苹果、红色； 多少； 十（10）</div>
+        </details>
+    </div>
+
+    <!-- 四、小明怎么了？ -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#f5f0fb;">🏥</span><h2>四、小明怎么了？</h2><span class="badge" style="background:#f5f0fb;color:#7a5f8a;">选词填空</span></div>
+        <p style="color:var(--text-light); margin-bottom:8px;">小明不舒服，去了医院。请选择合适的词语填空。</p>
+        <p style="margin-bottom:14px; font-size:0.84rem; color:#9aab9c;"><strong>词语：</strong>头疼、发烧、喝水、休息、吃药</p>
+        <div class="dialogue-block">
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#5b7a9a;">医生：</span>你好，你怎么了？</div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>我
+                <select style="width:70px;"><option value="">--</option><option>头疼</option><option>发烧</option><option>喝水</option></select>。
+            </div>
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#5b7a9a;">医生：</span>你
+                <select style="width:70px;"><option value="">--</option><option>发烧</option><option>头疼</option><option>休息</option></select> 了吗？让我看看。
+            </div>
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#5b7a9a;">医生：</span>你发烧了，要好好休息。</div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>我要怎么做？</div>
+            <div class="dialogue-line"><span class="dialogue-speaker" style="color:#5b7a9a;">医生：</span>你要
+                <select style="width:70px;"><option value="">--</option><option>喝水</option><option>头疼</option><option>发烧</option></select>，要
+                <select style="width:70px;"><option value="">--</option><option>休息</option><option>吃药</option><option>头疼</option></select>，还要
+                <select style="width:70px;"><option value="">--</option><option>吃药</option><option>喝水</option><option>发烧</option></select>。
+            </div>
+            <div class="dialogue-line"><span class="dialogue-speaker">小明：</span>谢谢医生！</div>
+        </div>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">头疼； 发烧； 喝水、休息、吃药</div>
+        </details>
+    </div>
+
+    <!-- 五、天气 -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#f0f7fa;">☀️</span><h2>五、今天天气怎么样？</h2><span class="badge" style="background:#f0f7fa;color:#5a8090;">天气</span></div>
+        <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+                <thead><tr><th>时间</th><th>天气</th><th>温度</th></tr></thead>
+                <tbody><tr><td>早上</td><td>☀️ 晴</td><td>18°C</td></tr><tr><td>中午</td><td>🌧️ 小雨</td><td>20°C</td></tr><tr><td>晚上</td><td>☁️ 阴</td><td>16°C</td></tr></tbody>
+            </table>
+        </div>
+        <p style="font-weight:600;">1. 早上天气很 ______。</p>
+        <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="w1" value="A"> A. 冷</label>
+            <label class="choice-label"><input type="radio" name="w1" value="B"> B. 热</label>
+            <label class="choice-label"><input type="radio" name="w1" value="C"> C. 好</label>
+        </div>
+        <p style="font-weight:600; margin-top:12px;">2. 中午外面在 ______。</p>
+        <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="w2" value="A"> A. 下雨</label>
+            <label class="choice-label"><input type="radio" name="w2" value="B"> B. 下雪</label>
+            <label class="choice-label"><input type="radio" name="w2" value="C"> C. 刮风</label>
+        </div>
+        <p style="font-weight:600; margin-top:12px;">3. 晚上比中午 ______。</p>
+        <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="w3" value="A"> A. 热一点</label>
+            <label class="choice-label"><input type="radio" name="w3" value="B"> B. 冷一点</label>
+            <label class="choice-label"><input type="radio" name="w3" value="C"> C. 一样</label>
+        </div>
+        <p style="font-weight:600; margin-top:12px;">4. 中午出门，小明应该带 ______。</p>
+        <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="w4" value="A"> A. 伞</label>
+            <label class="choice-label"><input type="radio" name="w4" value="B"> B. 书</label>
+            <label class="choice-label"><input type="radio" name="w4" value="C"> C. 苹果</label>
+        </div>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">1. C（好）&nbsp; 2. A（下雨）&nbsp; 3. B（冷一点）&nbsp; 4. A（伞）</div>
+        </details>
+    </div>
+
+    <!-- 六、怎么去？ -->
+    <div class="card">
+        <div class="card-header"><span class="emoji-icon" style="background:#f2faf5;">🚌</span><h2>六、怎么去？</h2><span class="badge" style="background:#f2faf5;color:#5a8a6e;">交通工具</span></div>
+        <p style="color:var(--text-light); margin-bottom:12px;">帮小明选择合适的交通工具。</p>
+        <ul class="match-list">
+            <li class="match-item">
+                <span><strong>1.</strong> 家 → 公园 <span style="color:var(--text-light);">（很近，早上天气好）</span></span>
+                <select><option value="">请选择</option><option>A. 走路</option><option>B. 坐公共汽车</option><option>C. 坐出租车</option></select>
+            </li>
+            <li class="match-item">
+                <span><strong>2.</strong> 公园 → 超市 <span style="color:var(--text-light);">（中午下雨了，公共汽车站很近）</span></span>
+                <select><option value="">请选择</option><option>A. 走路</option><option>B. 坐公共汽车</option><option>C. 坐出租车</option></select>
+            </li>
+            <li class="match-item">
+                <span><strong>3.</strong> 超市 → 医院 <span style="color:var(--text-light);">（不舒服，要快一点）</span></span>
+                <select><option value="">请选择</option><option>A. 走路</option><option>B. 坐公共汽车</option><option>C. 坐出租车</option></select>
+            </li>
+        </ul>
+        <details class="answer-details">
+            <summary>查看答案</summary>
+            <div class="answer-content">1. A（走路）&nbsp; 2. B（坐公共汽车）&nbsp; 3. C（坐出租车）</div>
+        </details>
+    </div>
+
+    <div style="text-align:center; padding:16px; color:#b0c0b2;">✨ 小明的一天 · 汉语综合练习 ✨</div>
+</div>
+</body>
+</html>
